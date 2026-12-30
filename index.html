@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Zakupki – Lista Zakupów</title>
+    <meta name="theme-color" content="#2E6F40">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Zakupki">
+    <!-- 1. Statyczny inline SVG Favicon: ikona #20D (cytryna, zielone listki i lista zakupów ✓✓) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232E6F40'/%3E%3Cstop offset='100%25' stop-color='%231F5A3E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='27' fill='url(%23bg)'/%3E%3Cpath d='M74 28C66 16 68 7 76 6C82 12 81 21 74 28Z' fill='%2386EFAC'/%3E%3Cpath d='M88 30C94 18 104 15 109 21C105 30 96 34 88 30Z' fill='%23BEF264'/%3E%3Crect x='24' y='24' width='68' height='76' rx='14' fill='%23FFFFFF'/%3E%3Ccircle cx='40' cy='44' r='6.5' fill='%232E6F40'/%3E%3Cpath d='M37 44L39.2 46.2L43.2 41.8' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='52' y='41' width='28' height='6' rx='3' fill='%232E6F40' opacity='0.88'/%3E%3Ccircle cx='40' cy='62' r='6.5' fill='%232E6F40'/%3E%3Cpath d='M37 62L39.2 64.2L43.2 59.8' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='52' y='59' width='28' height='6' rx='3' fill='%232E6F40' opacity='0.68'/%3E%3Ccircle cx='40' cy='80' r='6.5' fill='none' stroke='%232E6F40' stroke-width='2.4'/%3E%3Crect x='52' y='77' width='21' height='6' rx='3' fill='%232E6F40' opacity='0.44'/%3E%3Ccircle cx='88' cy='88' r='16' fill='%23A3E635' stroke='%23FFFFFF' stroke-width='3'/%3E%3Cpath d='M81 88L86 93L96 82' fill='none' stroke='%231F5A3E' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(88,34) rotate(-12)'%3E%3Ccircle cx='0' cy='0' r='15' fill='%23FACC15'/%3E%3Ccircle cx='0' cy='0' r='11.8' fill='%23FEF08A'/%3E%3Ccircle cx='0' cy='0' r='9.8' fill='%23FEF9C3'/%3E%3Cpath d='M-8 0H8M0 -8V8M-5.5 -5.5L5.5 5.5M5.5 -5.5L-5.5 5.5' stroke='%23FACC15' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='0' r='2.2' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E">
+
+    <!-- Miejsce na dynamicznie wygenerowaną ikonę PNG 512x512 (iOS / Safari) oraz Manifest PWA -->
+    <link id="apple-touch-icon" rel="apple-touch-icon" sizes="512x512" href="">
+    <link id="app-manifest" rel="manifest" href="">
+
+    <!-- 2. Natychmiastowy generator ikony PNG 512x512 (#20D) na <canvas> i manifestu JSON -->
+    <script>
+        (function generateAppIconAndManifest() {
+            try {
+                var size = 512;
+                var canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                var ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                // Skalowanie z układu 120x120 na 512x512
+                var s = size / 120;
+                ctx.scale(s, s);
+
+                // Tło: soczysty zielony gradient #2E6F40 -> #1F5A3E
+                var grad = ctx.createLinearGradient(0, 0, 120, 120);
+                grad.addColorStop(0, '#2E6F40');
+                grad.addColorStop(1, '#1F5A3E');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 120, 120);
+
+                // Delikatny blask w lewym górnym rogu
+                var glow = ctx.createRadialGradient(28, 22, 4, 28, 22, 72);
+                glow.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+                glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(0, 0, 120, 120);
+
+                // Zielone liście za cytryną (#20D)
+                ctx.save();
+                ctx.fillStyle = '#86EFAC';
+                ctx.beginPath();
+                ctx.moveTo(74, 28);
+                ctx.bezierCurveTo(66, 16, 68, 7, 76, 6);
+                ctx.bezierCurveTo(82, 12, 81, 21, 74, 28);
+                ctx.fill();
+
+                ctx.fillStyle = '#BEF264';
+                ctx.beginPath();
+                ctx.moveTo(88, 30);
+                ctx.bezierCurveTo(94, 18, 104, 15, 109, 21);
+                ctx.bezierCurveTo(105, 30, 96, 34, 88, 30);
+                ctx.fill();
+                ctx.restore();
+
+                // Biała karta listy z zaokrąglonymi rogami
+                function roundRectPath(x, y, w, h, r) {
+                    ctx.beginPath();
+                    ctx.moveTo(x + r, y);
+                    ctx.lineTo(x + w - r, y);
+                    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                    ctx.lineTo(x + w, y + h - r);
+                    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                    ctx.lineTo(x + r, y + h);
+                    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                    ctx.lineTo(x, y + r);
+                    ctx.quadraticCurveTo(x, y, x + r, y);
+                    ctx.closePath();
+                }
+
+                ctx.fillStyle = '#FFFFFF';
+                roundRectPath(24, 24, 68, 76, 14);
+                ctx.fill();
+
+                // Wiersz 1: odhaczony
+                ctx.fillStyle = '#2E6F40';
+                ctx.beginPath();
+                ctx.arc(40, 44, 6.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(37, 44);
+                ctx.lineTo(39.2, 46.2);
+                ctx.lineTo(43.2, 41.8);
+                ctx.stroke();
+                ctx.fillStyle = 'rgba(46, 111, 64, 0.88)';
+                roundRectPath(52, 41, 28, 6, 3);
+                ctx.fill();
+
+                // Wiersz 2: odhaczony
+                ctx.fillStyle = '#2E6F40';
+                ctx.beginPath();
+                ctx.arc(40, 62, 6.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.moveTo(37, 62);
+                ctx.lineTo(39.2, 64.2);
+                ctx.lineTo(43.2, 59.8);
+                ctx.stroke();
+                ctx.fillStyle = 'rgba(46, 111, 64, 0.68)';
+                roundRectPath(52, 59, 28, 6, 3);
+                ctx.fill();
+
+                // Wiersz 3: nieodhaczony
+                ctx.strokeStyle = '#2E6F40';
+                ctx.lineWidth = 2.4;
+                ctx.beginPath();
+                ctx.arc(40, 80, 6.5, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.fillStyle = 'rgba(46, 111, 64, 0.44)';
+                roundRectPath(52, 77, 21, 6, 3);
+                ctx.fill();
+
+                // Limonkowy znaczek ✓ w prawym dolnym rogu
+                ctx.fillStyle = '#A3E635';
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(88, 88, 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.strokeStyle = '#1F5A3E';
+                ctx.lineWidth = 3.6;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(81, 88);
+                ctx.lineTo(86, 93);
+                ctx.lineTo(96, 82);
+                ctx.stroke();
+
+                // Plasterek cytryny w prawym górnym rogu (#20D)
+                ctx.save();
+                ctx.translate(88, 34);
+                ctx.rotate((-12 * Math.PI) / 180);
+                ctx.fillStyle = '#FACC15';
+                ctx.beginPath();
+                ctx.arc(0, 0, 15, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FEF08A';
+                ctx.beginPath();
+                ctx.arc(0, 0, 11.8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FEF9C3';
+                ctx.beginPath();
+                ctx.arc(0, 0, 9.8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#FACC15';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-8, 0); ctx.lineTo(8, 0);
+                ctx.moveTo(0, -8); ctx.lineTo(0, 8);
+                ctx.moveTo(-5.5, -5.5); ctx.lineTo(5.5, 5.5);
+                ctx.moveTo(5.5, -5.5); ctx.lineTo(-5.5, 5.5);
+                ctx.stroke();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Konwersja do data:image/png;base64
+                var pngDataUrl = canvas.toDataURL('image/png');
+
+                var touchIcon = document.getElementById('apple-touch-icon');
+                if (touchIcon) {
+                    touchIcon.setAttribute('href', pngDataUrl);
+                }
+
+                // Dynamiczny manifest JSON w data URL
+                var manifest = {
+                    name: 'Zakupki',
+                    short_name: 'Zakupki',
+                    description: 'Lista zakupów z podziałem na sklepy i skanerem przepisów',
+                    start_url: './',
+                    display: 'standalone',
+                    background_color: '#2E6F40',
+                    theme_color: '#2E6F40',
+                    icons: [
+                        {
+                            src: pngDataUrl,
+                            sizes: '512x512',
+                            type: 'image/png',
+                            purpose: 'any maskable'
+                        }
+                    ]
+                };
+
+                var manifestEl = document.getElementById('app-manifest');
+                if (manifestEl) {
+                    manifestEl.setAttribute(
+                        'href',
+                        'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest))
+                    );
+                }
+            } catch (e) {
+                console.warn('Nie udało się wygenerować ikony aplikacji #20D:', e);
+            }
+        })();
+    </script>
+
+    <style>
+        /* =========================================================
+           ZMIENNE KOLORYSTYCZNE I RESET
+           ========================================================= */
+        :root {
+            --accent: #2E7D32;
+            --accent-dark: #1B5E20;
+            --accent-soft: #E8F5E9;
+            --text-main: #1A281D;
+            --text-muted: #5A6D5E;
+            --text-faint: #8FA393;
+            --glass-bg: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(255, 255, 255, 0.65);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --row-border: rgba(26, 40, 29, 0.08);
+            --fallback-bg: linear-gradient(160deg, #E6F6E9 0%, #D2EEDA 50%, #EEF7EC 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-main);
+            background: var(--fallback-bg);
+            transition: background 0.3s ease;
+        }
+
+        button, input {
+            font-family: inherit;
+        }
+
+        input[type="text"], input[type="password"] {
+            font-size: 16px;
+        }
+
+        /* =========================================================
+           PEŁNOEKRANOWA WARSTWA TŁA (#bg-layer)
+           ========================================================= */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: var(--fallback-bg);
+            transition: background 0.35s ease;
+            pointer-events: none;
+        }
+
+        .bg-photo-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        /* Delikatny gradient tylko u góry — zdjęcie pozostaje soczyste */
+        .bg-photo-scrim {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.32) 0%,
+                rgba(255, 255, 255, 0.08) 20%,
+                rgba(255, 255, 255, 0) 45%,
+                rgba(0, 0, 0, 0.04) 100%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        body.has-photo-bg .bg-photo-layer,
+        body.has-photo-bg .bg-photo-scrim {
+            opacity: 1;
+        }
+
+        /* =========================================================
+           GŁÓWNY UKŁAD APLIKACJI
+           ========================================================= */
+        .app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            max-width: 560px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================================================
+           NAGŁÓWEK Z BEZPIECZNYM ODSTĘPEM DLA iOS
+           ========================================================= */
+        .top-bar {
+            flex-shrink: 0;
+            padding: max(68px, calc(env(safe-area-inset-top, 0px) + 52px)) 16px 10px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 6px 13px;
+            border-radius: 999px;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--accent-dark);
+            line-height: 1.1;
+        }
+
+        .veggie-icons {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .clear-btn {
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            color: var(--accent-dark);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .clear-btn:active {
+            transform: scale(0.96);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .theme-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            color: var(--accent-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .theme-btn:active {
+            transform: scale(0.94);
+        }
+
+        .theme-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        /* =========================================================
+           ZAKŁADKI SKLEPÓW
+           ========================================================= */
+        .store-tabs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+
+        .store-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .store-tab {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            color: #132016;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.15s ease;
+        }
+
+        .store-tab:active {
+            transform: scale(0.97);
+        }
+
+        .store-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.32);
+        }
+
+        .store-count {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            min-width: 19px;
+            text-align: center;
+        }
+
+        .store-tab.active .store-count {
+            background: rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+        }
+
+        .store-add-btn {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 500;
+            color: var(--accent-dark);
+            background: var(--glass-bg);
+            border: 1px dashed rgba(46, 125, 50, 0.5);
+        }
+
+        /* =========================================================
+           OBSZAR LISTY ZAKUPÓW (~80% EKRANU)
+           ========================================================= */
+        .list-area {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: 4px 16px 18px;
+            touch-action: pan-y;
+        }
+
+        .list-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            box-shadow: var(--glass-shadow);
+            overflow: hidden;
+            min-height: 120px;
+            will-change: transform, opacity;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+        }
+
+        .list-card.is-swiping {
+            transition: none;
+        }
+
+        .list-card.slide-in-right {
+            animation: slideInFromRight 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .list-card.slide-in-left {
+            animation: slideInFromLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes slideInFromRight {
+            from { opacity: 0.4; transform: translateX(36px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInFromLeft {
+            from { opacity: 0.4; transform: translateX(-36px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 12px 11px 14px;
+            border-bottom: 1px solid var(--row-border);
+            cursor: pointer;
+            transition: background-color 0.18s ease, opacity 0.2s ease;
+            user-select: none;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-row:active {
+            background-color: rgba(255, 255, 255, 0.45);
+        }
+
+        .check-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #9CB8A0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.85);
+            color: #FFFFFF;
+            transition: all 0.18s ease;
+        }
+
+        .item-row.checked .check-circle {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .item-icon-box {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .item-name {
+            flex: 1;
+            min-width: 0;
+            font-size: 15.5px;
+            font-weight: 500;
+            line-height: 1.3;
+            color: #132016;
+            word-break: break-word;
+            transition: color 0.15s ease;
+        }
+
+        .item-row.checked {
+            opacity: 0.52;
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .item-row.checked .item-name {
+            text-decoration: line-through;
+            text-decoration-color: var(--text-faint);
+            color: var(--text-muted);
+        }
+
+        .item-row.duplicate-flash {
+            animation: duplicateFlash 1.2s ease-out;
+        }
+
+        @keyframes duplicateFlash {
+            0% { background-color: rgba(200, 230, 201, 0.9); }
+            45% { background-color: rgba(232, 245, 233, 0.7); }
+            100% { background-color: transparent; }
+        }
+
+        .item-del {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            color: #8CA290;
+            font-size: 20px;
+            line-height: 1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .item-del:active {
+            color: #C95B48;
+            background: #FDEEEC;
+        }
+
+        .empty-state {
+            padding: 52px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .empty-state p {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        .empty-state span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           DOLNY PASEK DODAWANIA + SZUFLADA ULUBIONYCH
+           ========================================================= */
+        .bottom-dock {
+            flex-shrink: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-top: 1px solid var(--glass-border);
+            padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 25;
+        }
+
+        .fav-drawer {
+            display: none;
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: calc(100% + 10px);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 12px 13px 13px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+            z-index: 30;
+            max-height: 42vh;
+            overflow-y: auto;
+        }
+
+        .fav-drawer.open {
+            display: block;
+            animation: drawerUp 0.18s ease-out;
+        }
+
+        @keyframes drawerUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .fav-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .fav-close {
+            width: 26px;
+            height: 26px;
+            border: none;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            font-size: 17px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .fav-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .fav-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(46, 125, 50, 0.18);
+            background: #F4FAF4;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .fav-chip:active {
+            transform: scale(0.95);
+        }
+
+        .fav-chip.added {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .composer-form {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .star-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(46, 125, 50, 0.22);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .star-btn.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent-dark);
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 0;
+            height: 44px;
+            border: 1px solid rgba(46, 125, 50, 0.22);
+            background: rgba(255, 255, 255, 0.82);
+            border-radius: 999px;
+            padding: 0 16px;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .input-field::placeholder {
+            color: var(--text-faint);
+        }
+
+        .input-field:focus {
+            background: #FFFFFF;
+            border-color: var(--accent);
+        }
+
+        .add-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent);
+            color: #FFFFFF;
+            font-size: 25px;
+            font-weight: 500;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.28);
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .add-btn:active {
+            transform: scale(0.94);
+            background: var(--accent-dark);
+        }
+
+        /* =========================================================
+           BOTTOM-SHEET: WYBÓR TŁA (100 OPCJI)
+           ========================================================= */
+        .theme-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 38, 24, 0.42);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 55;
+        }
+
+        .theme-modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .theme-sheet {
+            width: 100%;
+            max-width: 560px;
+            max-height: 78vh;
+            background: #FFFFFF;
+            border-radius: 26px 26px 0 0;
+            padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -10px 40px rgba(15, 42, 22, 0.22);
+            display: flex;
+            flex-direction: column;
+            animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes sheetUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 4px;
+            border-radius: 999px;
+            background: #DCE6DD;
+            margin: 0 auto 12px;
+            flex-shrink: 0;
+        }
+
+        .sheet-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+
+        .sheet-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent-dark);
+        }
+
+        .sheet-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            font-size: 20px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .theme-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #F1F6F1;
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            flex-shrink: 0;
+        }
+
+        .theme-tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 10px;
+            border-radius: 11px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .theme-tab-btn.active {
+            background: #FFFFFF;
+            color: var(--accent-dark);
+            box-shadow: 0 2px 8px rgba(34, 84, 48, 0.1);
+        }
+
+        .theme-grid-wrap {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .theme-grid.macro-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .theme-card {
+            position: relative;
+            border: 2px solid transparent;
+            background: #F7FAF7;
+            border-radius: 14px;
+            padding: 0;
+            overflow: hidden;
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(27, 62, 34, 0.08);
+            transition: transform 0.12s ease, border-color 0.15s ease;
+        }
+
+        .theme-card:active {
+            transform: scale(0.97);
+        }
+
+        .theme-card.active {
+            border-color: var(--accent);
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.28);
+        }
+
+        .theme-card-preview {
+            height: 70px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: block;
+            object-fit: cover;
+        }
+
+        .macro-grid .theme-card-preview {
+            height: auto;
+            aspect-ratio: 1 / 1;
+        }
+
+        .theme-card-label {
+            padding: 7px 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .theme-card.active .theme-card-label {
+            color: var(--accent-dark);
+            background: var(--accent-soft);
+        }
+
+        .theme-check {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #FFFFFF;
+            font-size: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           MODAL: NOWY SKLEP
+           ========================================================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(27, 42, 30, 0.34);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 60;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 320px;
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 18px;
+            border: 1px solid rgba(46, 111, 64, 0.14);
+            box-shadow: 0 16px 40px rgba(27, 42, 30, 0.18);
+        }
+
+        .modal-title {
+            margin: 0 0 12px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            height: 40px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid rgba(46, 125, 50, 0.2);
+            background: #F4FAF4;
+            color: var(--text-muted);
+        }
+
+        .modal-btn.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        /* =========================================================
+           TOAST
+           ========================================================= */
+        .toast {
+            position: fixed;
+            top: max(16px, calc(env(safe-area-inset-top, 0px) + 8px));
+            left: 50%;
+            transform: translateX(-50%) translateY(-12px);
+            background: var(--accent-dark);
+            color: #FFFFFF;
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 70;
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(27, 94, 32, 0.24);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* =========================================================
+           SKANER PRZEPISÓW (CAMERA BUTTON + MODAL + DRAG & DROP)
+           ========================================================= */
+        .cam-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(46, 125, 50, 0.22);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .cam-btn:active {
+            transform: scale(0.94);
+            background: var(--accent-soft);
+        }
+
+        .scan-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 38, 24, 0.44);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 65;
+        }
+
+        .scan-modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        .scan-sheet {
+            width: 100%;
+            max-width: 560px;
+            max-height: 88vh;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 26px 26px 0 0;
+            padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -10px 40px rgba(15, 42, 22, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .scan-dropzone {
+            border: 2px dashed rgba(46, 111, 64, 0.38);
+            background: rgba(232, 245, 233, 0.52);
+            border-radius: 18px;
+            padding: 20px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .scan-dropzone.drag-over {
+            background: rgba(200, 230, 201, 0.75);
+            border-color: var(--accent);
+        }
+
+        .scan-dropzone p {
+            margin: 6px 0 2px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        .scan-dropzone span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .scan-preview-wrap {
+            display: none;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(46, 111, 64, 0.18);
+            background: #F4FAF4;
+            max-height: 150px;
+        }
+
+        .scan-preview-wrap.visible {
+            display: block;
+        }
+
+        .scan-preview-img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .scan-change-btn {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(19, 56, 34, 0.86);
+            color: #FFFFFF;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 6px 11px;
+            cursor: pointer;
+        }
+
+        .scan-loading {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .scan-loading.visible {
+            display: flex;
+        }
+
+        .scan-spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(46, 111, 64, 0.25);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .scan-section-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .store-drop-zones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .store-drop-zone {
+            flex: 1 1 auto;
+            min-width: 96px;
+            border: 1.5px dashed rgba(46, 111, 64, 0.42);
+            background: rgba(255, 255, 255, 0.86);
+            color: var(--accent-dark);
+            border-radius: 14px;
+            padding: 10px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            user-select: none;
+        }
+
+        .store-drop-zone.drag-active {
+            background: #D7F3DA;
+            border-style: solid;
+            border-color: var(--accent);
+            transform: scale(1.04);
+            box-shadow: 0 6px 16px rgba(46, 125, 50, 0.22);
+        }
+
+        .scan-manual-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .scan-manual-form .input-field {
+            height: 38px;
+            font-size: 14.5px;
+            padding: 0 13px;
+        }
+
+        .scan-manual-add {
+            height: 38px;
+            padding: 0 14px;
+            border: none;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .scan-key-box {
+            background: rgba(232, 245, 233, 0.55);
+            border: 1px solid rgba(46, 111, 64, 0.16);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        .scan-paste-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .scan-textarea {
+            width: 100%;
+            min-height: 68px;
+            border: 1px solid rgba(46, 125, 50, 0.22);
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 14px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-main);
+            resize: vertical;
+            outline: none;
+        }
+
+        .scan-textarea:focus {
+            background: #FFFFFF;
+            border-color: var(--accent);
+        }
+
+        .scan-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 28px;
+        }
+
+        .scan-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 11px 6px 7px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(46, 111, 64, 0.18);
+            background: #FFFFFF;
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: grab;
+            box-shadow: 0 2px 6px rgba(19, 56, 34, 0.06);
+            user-select: none;
+            touch-action: none;
+            transition: transform 0.12s ease, border-color 0.14s ease, opacity 0.15s ease;
+        }
+
+        .scan-chip:active {
+            cursor: grabbing;
+        }
+
+        .scan-chip.selected {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+
+        .scan-chip.assigned {
+            opacity: 0.45;
+            text-decoration: line-through;
+        }
+
+        .scan-chip-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .scan-drag-ghost {
+            position: fixed;
+            left: 0;
+            top: 0;
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%) scale(1.06);
+            box-shadow: 0 12px 26px rgba(15, 42, 22, 0.26);
+        }
+
+        .scan-footer-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .scan-add-all-btn {
+            flex: 1;
+            height: 42px;
+            border: none;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.24);
+        }
+
+        .scan-add-all-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pełnoekranowa warstwa tła -->
+    <div class="bg-layer" id="bg-layer" aria-hidden="true"></div>
+    <img class="bg-photo-layer" id="bg-photo-layer" alt="" aria-hidden="true" />
+    <div class="bg-photo-scrim" aria-hidden="true"></div>
+
+    <div class="app">
+
+        <!-- NAGŁÓWEK: TYTUŁ + WARZYWKA SVG + PRZYCISKI + ZAKŁADKI SKLEPÓW -->
+        <header class="top-bar">
+            <div class="header-row">
+                <div class="brand">
+                    <h1 class="brand-title">Zakupki</h1>
+                    <div class="veggie-icons" aria-hidden="true">
+                        <!-- Rzodkiewka -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 7C10 3.5 7 3.5 7 5.5C7 7 10 7.5 12 7Z" fill="#66BB6A"/>
+                            <path d="M12 7C14 3.5 17 3.5 17 5.5C17 7 14 7.5 12 7Z" fill="#2E7D32"/>
+                            <path d="M12 7C7.5 7 6.5 11.5 8 15C9.2 17.5 11 18.5 12 20.5C13 18.5 14.8 17.5 16 15C17.5 11.5 16.5 7 12 7Z" fill="#E05A6D"/>
+                            <path d="M9.6 16.2C10.9 16.9 13.1 16.9 14.4 16.2" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+                        </svg>
+                        <!-- Marchewka -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M14.5 6C16.5 3.5 19 3.5 19 5M14.5 6C17.5 5.5 20.5 6.5 19.5 8.5" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M14.5 6L6 18.5C5.5 19.3 6.2 20 7 19.4L17.5 9.5C18.5 8.2 16.2 5.2 14.5 6Z" fill="#EF8535"/>
+                            <path d="M10.5 12.2L12.6 13.4" stroke="#FFE0B2" stroke-width="1.2" stroke-linecap="round"/>
+                        </svg>
+                        <!-- Cytryna -->
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                            <path d="M18.2 6.8C16.5 5.1 11.5 5.2 7.8 8.9C4.1 12.6 4.1 17.5 5.8 19.2C7.5 20.9 12.5 20.8 16.2 17.1C19.9 13.4 19.9 8.5 18.2 6.8Z" fill="#F4CE46"/>
+                            <path d="M18 6.5C19.2 5.3 20 5.5 20.2 6.3" stroke="#C9A522" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="10.2" cy="12.2" r="1" fill="#FFF3B0"/>
+                        </svg>
+                        <!-- Listek -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 5C12.5 5 6.5 8.8 5.2 15.8C5 16.9 5.9 17.8 7 17.6C14 16.3 19 11.5 19 5Z" fill="#43A047"/>
+                            <path d="M7 17.5C9.5 14 12.5 11.2 16.2 8.8" stroke="#C8E6C9" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button type="button" class="clear-btn" id="clear-btn" onclick="clearChecked()" style="display:none;">
+                        Wyczyść kupione
+                    </button>
+                    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleThemeMenu(event)" title="Zmień tło" aria-label="Zmień tło">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="store-tabs" id="store-tabs" aria-label="Sklepy"></nav>
+        </header>
+
+        <!-- GŁÓWNA LISTA ZAKUPÓW -->
+        <main class="list-area" id="list-area">
+            <div class="list-card" id="list-card"></div>
+        </main>
+
+        <!-- DOLNY PASEK DODAWANIA + ULUBIONE -->
+        <footer class="bottom-dock">
+            <div class="fav-drawer" id="fav-drawer" aria-label="Ulubione produkty">
+                <div class="fav-header">
+                    <span class="fav-title">Zdrowe ulubione · szybki wrzut</span>
+                    <button type="button" class="fav-close" onclick="toggleFavDrawer(false)" aria-label="Zamknij">×</button>
+                </div>
+                <div class="fav-chips" id="fav-chips"></div>
+            </div>
+
+            <form class="composer-form" onsubmit="handleAddItem(event)">
+                <button type="button" class="star-btn" id="star-btn" onclick="toggleFavDrawer()" title="Ulubione" aria-label="Ulubione produkty">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </button>
+                <button type="button" class="cam-btn" id="cam-btn" onclick="openScanModal()" title="Skanuj przepis" aria-label="Skanuj przepis ze zdjęcia">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                </button>
+                <input type="text" class="input-field" id="item-input" placeholder="Dodaj produkt..." autocomplete="off" enterkeyhint="done" />
+                <button type="submit" class="add-btn" aria-label="Dodaj">+</button>
+            </form>
+        </footer>
+    </div>
+
+    <!-- BOTTOM-SHEET: WYBÓR TŁA (100 OPCJI) -->
+    <div class="theme-modal-backdrop" id="theme-modal" onclick="if (event.target === this) closeThemeModal()">
+        <div class="theme-sheet" role="dialog" aria-label="Wybierz tło">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-header">
+                <h2 class="sheet-title">Wybierz tło</h2>
+                <button type="button" class="sheet-close" onclick="closeThemeModal()" aria-label="Zamknij">×</button>
+            </div>
+            <div class="theme-tabs">
+                <button type="button" class="theme-tab-btn active" id="tab-botanical" onclick="switchThemeTab('botanical')">Botaniczne (50)</button>
+                <button type="button" class="theme-tab-btn" id="tab-macro" onclick="switchThemeTab('macro')">Zdjęcia makro (50)</button>
+            </div>
+            <div class="theme-grid-wrap">
+                <div class="theme-grid" id="theme-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NOWY SKLEP -->
+    <div class="modal-backdrop" id="store-modal" onclick="if (event.target === this) closeStoreModal()">
+        <div class="modal-card" role="dialog" aria-label="Dodaj nowy sklep">
+            <h2 class="modal-title">Dodaj nowy sklep</h2>
+            <form onsubmit="handleAddStore(event)">
+                <input type="text" class="input-field" id="new-store-input" placeholder="Np. Lidl, Żabka, Ryneczek..." autocomplete="off" />
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn" onclick="closeStoreModal()">Anuluj</button>
+                    <button type="submit" class="modal-btn primary">Dodaj</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: SKANUJ PRZEPIS (AI ZDJĘCIE -> SKŁADNIKI) -->
+    <div class="scan-modal-backdrop" id="scan-modal" onclick="if (event.target === this) closeScanModal()">
+        <div class="scan-sheet" role="dialog" aria-label="Skanuj przepis">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-header" style="margin-bottom: 0;">
+                <h2 class="sheet-title">Skanuj przepis</h2>
+                <button type="button" class="sheet-close" onclick="closeScanModal()" aria-label="Zamknij">×</button>
+            </div>
+
+            <div class="scan-key-box">
+                <div class="scan-section-label">Klucz Gemini API (zapisywany tylko na telefonie)</div>
+                <form class="scan-manual-form" onsubmit="saveApiKey(event)">
+                    <input type="password" class="input-field" id="gemini-key-input" placeholder="Wklej swój klucz API..." autocomplete="off" />
+                    <button type="submit" class="scan-manual-add">Zapisz</button>
+                </form>
+            </div>
+
+            <input type="file" id="recipe-file-input" accept="image/*" style="display:none;" onchange="handleRecipeFileChange(event)" />
+
+            <div class="scan-dropzone" id="scan-dropzone" onclick="document.getElementById('recipe-file-input').click()">
+                <div style="font-size:28px;">📸</div>
+                <p>Wrzuć zrzut ekranu z przepisem</p>
+                <span>Dotknij, aby wybrać zdjęcie z galerii lub upuść je tutaj</span>
+            </div>
+
+            <div class="scan-preview-wrap" id="scan-preview-wrap">
+                <img class="scan-preview-img" id="scan-preview-img" alt="Podgląd przepisu" />
+                <button type="button" class="scan-change-btn" onclick="document.getElementById('recipe-file-input').click()">Zmień zdjęcie</button>
+            </div>
+
+            <div class="scan-loading" id="scan-loading">
+                <span class="scan-spinner" aria-hidden="true"></span>
+                <span>Analizuję przepis i wyciągam składniki…</span>
+            </div>
+
+            <div class="scan-paste-box">
+                <div class="scan-section-label">Lub wklej tekst ze składnikami (działa offline)</div>
+                <textarea class="scan-textarea" id="scan-paste-input" placeholder="Wklej listę składników (po jednej w linii lub po przecinku)..."></textarea>
+                <button type="button" class="scan-manual-add" style="align-self:flex-end;" onclick="parsePastedIngredients()">Rozbij na składniki</button>
+            </div>
+
+            <div>
+                <div class="scan-section-label">Strefy sklepów (przeciągnij składnik lub kliknij)</div>
+                <div class="store-drop-zones" id="store-drop-zones"></div>
+            </div>
+
+            <form class="scan-manual-form" onsubmit="handleScanManualAdd(event)">
+                <input type="text" class="input-field" id="scan-manual-input" placeholder="Dopisz brakujący składnik..." autocomplete="off" />
+                <button type="submit" class="scan-manual-add">Dodaj</button>
+            </form>
+
+            <div>
+                <div class="scan-section-label">Wykryte składniki</div>
+                <div class="scan-chips" id="scan-chips"></div>
+            </div>
+
+            <div class="scan-footer-actions">
+                <button type="button" class="scan-add-all-btn" id="scan-add-all-btn" onclick="addRemainingToActiveStore()" disabled>
+                    Dodaj resztę do aktywnego sklepu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* =========================================================
+           KONFIGURACJA 100 TEŁ (50 BOTANICZNYCH + 50 ZDJĘĆ MAKRO)
+           ========================================================= */
+        const BOTANICAL_THEMES = [
+            { id: 'mieta', name: 'Mięta', meta: '#E6F6E9', bg: 'radial-gradient(circle at 12% 8%, rgba(255,255,255,0.88) 0%, transparent 44%), radial-gradient(circle at 90% 18%, rgba(165,214,167,0.5) 0%, transparent 46%), linear-gradient(160deg, #E6F6E9 0%, #D2EEDA 48%, #EEF7EC 100%)' },
+            { id: 'limonka', name: 'Limonka', meta: '#F2F9DA', bg: 'radial-gradient(circle at 15% 10%, rgba(255,255,255,0.85) 0%, transparent 45%), radial-gradient(circle at 88% 16%, rgba(212,238,126,0.55) 0%, transparent 48%), linear-gradient(155deg, #F4FAD9 0%, #E0F3B8 52%, #EDF8DC 100%)' },
+            { id: 'ogrod', name: 'Ogród', meta: '#E4F2E3', bg: 'radial-gradient(circle at 18% 18%, rgba(102,187,106,0.22) 0%, transparent 40%), radial-gradient(circle at 82% 78%, rgba(46,125,50,0.16) 0%, transparent 45%), linear-gradient(165deg, #E8F5E7 0%, #D6ECDA 100%)' },
+            { id: 'biel', name: 'Biel', meta: '#F6F7F6', bg: 'linear-gradient(180deg, #FFFFFF 0%, #F2F5F2 100%)' },
+            { id: 'eukaliptus', name: 'Eukaliptus', meta: '#DDEBE7', bg: 'radial-gradient(circle at 20% 15%, rgba(255,255,255,0.7) 0%, transparent 48%), linear-gradient(145deg, #DCECE8 0%, #C6DFD8 55%, #EAF3F0 100%)' },
+            { id: 'szalwia', name: 'Szałwia', meta: '#E4EBE2', bg: 'radial-gradient(circle at 80% 12%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(160deg, #E6EDE4 0%, #CFDBC9 60%, #F0F4EE 100%)' },
+            { id: 'matcha', name: 'Matcha', meta: '#E6F0D8', bg: 'radial-gradient(circle at 12% 20%, rgba(255,255,255,0.6) 0%, transparent 46%), linear-gradient(150deg, #EAF2DC 0%, #CBE0AE 55%, #EEF5E4 100%)' },
+            { id: 'bazylia', name: 'Bazylia', meta: '#D6ECDB', bg: 'radial-gradient(circle at 85% 20%, rgba(129,199,132,0.35) 0%, transparent 48%), linear-gradient(160deg, #E2F4E5 0%, #BCE3C4 60%, #EBF7ED 100%)' },
+            { id: 'awokado', name: 'Awokado', meta: '#E7F1DA', bg: 'radial-gradient(circle at 18% 82%, rgba(197,225,165,0.5) 0%, transparent 50%), linear-gradient(140deg, #EEF6E2 0%, #D4E6B8 55%, #F6F9EE 100%)' },
+            { id: 'ogorek', name: 'Ogórek', meta: '#E2F4EA', bg: 'radial-gradient(circle at 85% 15%, rgba(255,255,255,0.8) 0%, transparent 46%), linear-gradient(170deg, #E4F7ED 0%, #C8EBDA 55%, #EFFAF4 100%)' },
+            { id: 'rosa', name: 'Poranna Rosa', meta: '#E5F3F2', bg: 'radial-gradient(circle at 25% 15%, rgba(255,255,255,0.85) 0%, transparent 45%), linear-gradient(155deg, #E4F4F5 0%, #CFE9E6 52%, #EDF8F5 100%)' },
+            { id: 'mech', name: 'Mech', meta: '#DAE5D6', bg: 'radial-gradient(circle at 15% 10%, rgba(255,255,255,0.5) 0%, transparent 45%), linear-gradient(165deg, #DFE9DC 0%, #BFCFB8 58%, #EBF0E9 100%)' },
+            { id: 'pistacja', name: 'Pistacja', meta: '#E8F2DF', bg: 'radial-gradient(circle at 75% 85%, rgba(255,255,255,0.75) 0%, transparent 48%), linear-gradient(145deg, #ECF5E3 0%, #D1E6BE 55%, #F2F8EC 100%)' },
+            { id: 'cytryna', name: 'Cytryna', meta: '#F9F6D8', bg: 'radial-gradient(circle at 20% 15%, rgba(255,255,255,0.82) 0%, transparent 48%), linear-gradient(155deg, #FCF9DC 0%, #EFEBA8 55%, #F2F8DE 100%)' },
+            { id: 'lawenda', name: 'Lawenda', meta: '#EDEAF6', bg: 'radial-gradient(circle at 80% 18%, rgba(255,255,255,0.8) 0%, transparent 46%), linear-gradient(160deg, #F0EDF8 0%, #DAD3ED 55%, #ECF2EC 100%)' },
+            { id: 'rzodkiewka', name: 'Rzodkiewka', meta: '#F5E7EA', bg: 'radial-gradient(circle at 12% 14%, rgba(248,187,208,0.38) 0%, transparent 46%), linear-gradient(155deg, #FCEEF1 0%, #E6F3E8 58%, #F9F2F4 100%)' },
+            { id: 'marchewka', name: 'Marchewka', meta: '#F9EFE6', bg: 'radial-gradient(circle at 85% 15%, rgba(255,204,128,0.36) 0%, transparent 48%), linear-gradient(160deg, #FDF2E7 0%, #E4F2E7 60%, #FCF6EF 100%)' },
+            { id: 'pomidor', name: 'Pomidor', meta: '#F6EAE6', bg: 'radial-gradient(circle at 15% 12%, rgba(255,171,145,0.36) 0%, transparent 46%), linear-gradient(150deg, #FBECE8 0%, #E1EFE4 62%, #FAF1EE 100%)' },
+            { id: 'piasek', name: 'Ciepły Piasek', meta: '#F3EFE8', bg: 'radial-gradient(circle at 20% 20%, rgba(255,255,255,0.7) 0%, transparent 48%), linear-gradient(160deg, #F6F2EA 0%, #E7E0D3 58%, #F8F5EF 100%)' },
+            { id: 'mgla', name: 'Chłodna Mgła', meta: '#E6EFF2', bg: 'radial-gradient(circle at 80% 14%, rgba(255,255,255,0.85) 0%, transparent 46%), linear-gradient(160deg, #EBF3F6 0%, #D2E3E8 56%, #EEF5F2 100%)' },
+            { id: 'rzezucha', name: 'Rzeżucha', meta: '#E5F5DC', bg: 'radial-gradient(circle at 16% 14%, rgba(255,255,255,0.78) 0%, transparent 45%), linear-gradient(155deg, #EDF9E3 0%, #CBEBB8 55%, #F0F8E9 100%)' },
+            { id: 'rukola', name: 'Rukola', meta: '#DFEFE0', bg: 'radial-gradient(circle at 82% 18%, rgba(165,214,167,0.45) 0%, transparent 48%), linear-gradient(165deg, #E6F3E7 0%, #C2DFC4 58%, #EDF5EE 100%)' },
+            { id: 'szpinak', name: 'Szpinak', meta: '#D4E9D7', bg: 'radial-gradient(circle at 15% 80%, rgba(76,175,80,0.22) 0%, transparent 46%), linear-gradient(150deg, #DCEEE0 0%, #B0D8B6 60%, #E7F3E9 100%)' },
+            { id: 'jarmuz', name: 'Jarmuż', meta: '#D1E3D8', bg: 'radial-gradient(circle at 80% 12%, rgba(255,255,255,0.55) 0%, transparent 46%), linear-gradient(160deg, #D9E8DE 0%, #ADCAC0 58%, #E6F0EA 100%)' },
+            { id: 'cukinia', name: 'Cukinia', meta: '#E0F2DD', bg: 'radial-gradient(circle at 20% 20%, rgba(255,255,255,0.7) 0%, transparent 46%), linear-gradient(145deg, #E8F6E5 0%, #C3E3BC 58%, #F0F8EE 100%)' },
+            { id: 'brokul', name: 'Brokuł', meta: '#D8ECDC', bg: 'radial-gradient(circle at 75% 20%, rgba(102,187,106,0.3) 0%, transparent 46%), linear-gradient(165deg, #E0F1E3 0%, #B5DAB9 58%, #EBF5ED 100%)' },
+            { id: 'kiwi', name: 'Kiwi', meta: '#EBF5CE', bg: 'radial-gradient(circle at 18% 12%, rgba(255,255,255,0.82) 0%, transparent 44%), linear-gradient(150deg, #F0F8D6 0%, #CBE39B 56%, #F2F9E4 100%)' },
+            { id: 'limonka_mieta', name: 'Limonka z miętą', meta: '#E4F7DF', bg: 'radial-gradient(circle at 10% 10%, rgba(220,237,200,0.65) 0%, transparent 48%), radial-gradient(circle at 90% 88%, rgba(165,214,167,0.55) 0%, transparent 50%), linear-gradient(145deg, #F2FBE0 0%, #C8F0D8 100%)' },
+            { id: 'jagoda', name: 'Jagoda', meta: '#E4E2F3', bg: 'radial-gradient(circle at 15% 15%, rgba(255,255,255,0.75) 0%, transparent 46%), linear-gradient(160deg, #ECEAF7 0%, #CFCBE9 58%, #F0EFFA 100%)' },
+            { id: 'borowka', name: 'Borówka', meta: '#DEE6F5', bg: 'radial-gradient(circle at 82% 16%, rgba(179,197,235,0.45) 0%, transparent 46%), linear-gradient(155deg, #E6ECF8 0%, #C4D3EE 58%, #EEF2FA 100%)' },
+            { id: 'malina', name: 'Malina', meta: '#F8E3EA', bg: 'radial-gradient(circle at 16% 18%, rgba(244,143,177,0.32) 0%, transparent 48%), linear-gradient(155deg, #FCEBF0 0%, #F2CCD9 58%, #FBF0F3 100%)' },
+            { id: 'arbuz', name: 'Arbuz', meta: '#F7E7E9', bg: 'radial-gradient(circle at 15% 12%, rgba(255,138,128,0.3) 0%, transparent 48%), radial-gradient(circle at 88% 86%, rgba(165,214,167,0.42) 0%, transparent 50%), linear-gradient(160deg, #FCECEF 0%, #E7F4EA 100%)' },
+            { id: 'brzoskwinia', name: 'Brzoskwinia', meta: '#FBECE2', bg: 'radial-gradient(circle at 18% 14%, rgba(255,255,255,0.8) 0%, transparent 46%), linear-gradient(155deg, #FDF1E9 0%, #F7D4BC 58%, #FCF5EF 100%)' },
+            { id: 'morela', name: 'Morela', meta: '#FCEEE0', bg: 'radial-gradient(circle at 82% 18%, rgba(255,204,128,0.38) 0%, transparent 48%), linear-gradient(150deg, #FEF3E8 0%, #F8DAB6 58%, #FDF6EE 100%)' },
+            { id: 'mango', name: 'Mango', meta: '#FBF2D7', bg: 'radial-gradient(circle at 20% 15%, rgba(255,255,255,0.78) 0%, transparent 45%), linear-gradient(145deg, #FDF6DF 0%, #F5DFA0 58%, #FBF7E8 100%)' },
+            { id: 'ananas', name: 'Ananas', meta: '#F9F6D2', bg: 'radial-gradient(circle at 85% 12%, rgba(255,245,157,0.5) 0%, transparent 48%), linear-gradient(155deg, #FCF9DC 0%, #EFEA9E 56%, #F4F8E2 100%)' },
+            { id: 'kurkuma', name: 'Kurkuma', meta: '#F8EED3', bg: 'radial-gradient(circle at 14% 18%, rgba(255,224,130,0.45) 0%, transparent 46%), linear-gradient(160deg, #FBF2DA 0%, #EED58E 58%, #FAF5E6 100%)' },
+            { id: 'dynia', name: 'Dynia', meta: '#F8EAE0', bg: 'radial-gradient(circle at 80% 14%, rgba(255,183,77,0.32) 0%, transparent 48%), linear-gradient(160deg, #FBF0E8 0%, #F1CEB3 58%, #FAF3EE 100%)' },
+            { id: 'burak', name: 'Burak', meta: '#F1E1E8', bg: 'radial-gradient(circle at 18% 16%, rgba(206,147,216,0.28) 0%, transparent 46%), linear-gradient(155deg, #F6E9EE 0%, #E3C2D0 58%, #F8F0F3 100%)' },
+            { id: 'baklazan', name: 'Bakłażan', meta: '#EAE3F0', bg: 'radial-gradient(circle at 80% 15%, rgba(179,157,219,0.3) 0%, transparent 48%), linear-gradient(160deg, #F0EBF5 0%, #D5C6E2 58%, #F4F1F8 100%)' },
+            { id: 'czosnek', name: 'Czosnek', meta: '#F3F2EE', bg: 'radial-gradient(circle at 20% 20%, rgba(255,255,255,0.9) 0%, transparent 50%), linear-gradient(160deg, #F7F6F3 0%, #E6E3DC 60%, #F9F8F6 100%)' },
+            { id: 'pieczarka', name: 'Pieczarka', meta: '#EFEBE6', bg: 'radial-gradient(circle at 75% 18%, rgba(255,255,255,0.72) 0%, transparent 48%), linear-gradient(155deg, #F4F0EC 0%, #DFD6CE 58%, #F6F3F0 100%)' },
+            { id: 'ziemniak', name: 'Ziemniak', meta: '#F2EDE2', bg: 'radial-gradient(circle at 16% 18%, rgba(255,255,255,0.7) 0%, transparent 48%), linear-gradient(160deg, #F5F1E8 0%, #E3D9C4 58%, #F7F4EE 100%)' },
+            { id: 'granat', name: 'Granat', meta: '#F5E2E5', bg: 'radial-gradient(circle at 82% 14%, rgba(229,115,115,0.28) 0%, transparent 46%), linear-gradient(155deg, #F9EAEC 0%, #ECC4CB 58%, #FAF1F2 100%)' },
+            { id: 'figa', name: 'Figa', meta: '#ECE4EE', bg: 'radial-gradient(circle at 18% 12%, rgba(255,255,255,0.7) 0%, transparent 48%), linear-gradient(150deg, #F2EBF3 0%, #D9C8DD 58%, #F5F0F6 100%)' },
+            { id: 'oliwa', name: 'Oliwa', meta: '#ECEFD9', bg: 'radial-gradient(circle at 15% 15%, rgba(255,255,255,0.75) 0%, transparent 46%), linear-gradient(155deg, #F1F3E2 0%, #D5DCB0 58%, #F4F6EA 100%)' },
+            { id: 'tymianek', name: 'Tymianek', meta: '#E3EAE2', bg: 'radial-gradient(circle at 80% 18%, rgba(255,255,255,0.68) 0%, transparent 48%), linear-gradient(165deg, #E8EEE7 0%, #CAD6C8 58%, #EFF3EE 100%)' },
+            { id: 'rozmaryn', name: 'Rozmaryn', meta: '#DCE7E2', bg: 'radial-gradient(circle at 20% 16%, rgba(255,255,255,0.65) 0%, transparent 46%), linear-gradient(160deg, #E2ECE8 0%, #C0D5CC 58%, #EBF2EF 100%)' },
+            { id: 'poranek_ogrod', name: 'Poranek w ogrodzie', meta: '#EBF5EC', bg: 'radial-gradient(circle at 12% 8%, rgba(255,249,196,0.55) 0%, transparent 46%), radial-gradient(circle at 88% 82%, rgba(165,214,167,0.5) 0%, transparent 50%), linear-gradient(160deg, #F2F9F0 0%, #D4ECD8 100%)' },
+            { id: 'sniezny_swit', name: 'Śnieżny świt', meta: '#EEF3F7', bg: 'radial-gradient(circle at 18% 12%, rgba(255,255,255,0.92) 0%, transparent 46%), radial-gradient(circle at 85% 20%, rgba(225,245,254,0.6) 0%, transparent 48%), linear-gradient(165deg, #F4F8FB 0%, #DCE8F0 58%, #F0F6F3 100%)' }
+        ];
+
+        const MACRO_THEMES = [
+            { id: 'm_leaves', name: 'Liście z rosą', url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_tomato', name: 'Pomidorki', url: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_cucumber', name: 'Ogórek', url: 'https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_carrots', name: 'Marchewki', url: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_avocado', name: 'Awokado', url: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_broccoli', name: 'Brokuły', url: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_radish', name: 'Rzodkiewki', url: 'https://images.unsplash.com/photo-1593105544559-ecb03bf76f82?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_peppers', name: 'Papryka', url: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_spinach', name: 'Szpinak', url: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_herbs', name: 'Zioła', url: 'https://images.unsplash.com/photo-1506484381205-f7945653044d?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_cabbage', name: 'Kapusta', url: 'https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_peas', name: 'Groszek', url: 'https://images.unsplash.com/photo-1587735243615-c03f25aaff15?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_asparagus', name: 'Szparagi', url: 'https://images.unsplash.com/photo-1515471209610-dae1c92d8777?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_lime', name: 'Cytryna', url: 'https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_garlic', name: 'Czosnek', url: 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_mushrooms', name: 'Pieczarki', url: 'https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_kale', name: 'Jarmuż', url: 'https://images.unsplash.com/photo-1524179091875-bf99a9a6af57?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_drops', name: 'Krople wody', url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_salad', name: 'Sałata', url: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_market', name: 'Ryneczek', url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_strawberries', name: 'Truskawki', url: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_blueberries', name: 'Borówki', url: 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_raspberries', name: 'Maliny', url: 'https://images.unsplash.com/photo-1577069861033-55d04cec4ef5?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_apples', name: 'Jabłka', url: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_orange', name: 'Pomarańcza', url: 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_kiwi', name: 'Kiwi', url: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_pomegranate', name: 'Granat', url: 'https://images.unsplash.com/photo-1541344999736-83eca272f6fc?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_grapes', name: 'Winogrona', url: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_watermelon', name: 'Arbuz', url: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_peach', name: 'Brzoskwinia', url: 'https://images.unsplash.com/photo-1595124245030-41448b199d6d?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_mango', name: 'Mango', url: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_pineapple', name: 'Ananas', url: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_cherries', name: 'Czereśnie', url: 'https://images.unsplash.com/photo-1528821128474-27f963b062bf?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_banana', name: 'Banan', url: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_pear', name: 'Gruszka', url: 'https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_figs', name: 'Figi', url: 'https://images.unsplash.com/photo-1601379760883-1bb497c558f0?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_lemon_slice', name: 'Cytryna w plasterkach', url: 'https://images.unsplash.com/photo-1568569350062-ebfa3cb195df?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_mint', name: 'Świeża mięta', url: 'https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_basil', name: 'Bazylia', url: 'https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_rosemary', name: 'Rozmaryn', url: 'https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_onion', name: 'Czerwona cebula', url: 'https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_corn', name: 'Kukurydza', url: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_pumpkin', name: 'Dynia', url: 'https://images.unsplash.com/photo-1506917728037-b6af01a7d403?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_eggplant', name: 'Bakłażan', url: 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_zucchini', name: 'Cukinia', url: 'https://images.unsplash.com/photo-1589927986089-35812388d1f4?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_beet', name: 'Burak', url: 'https://images.unsplash.com/photo-1593105544559-ecb03bf76f82?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_ginger', name: 'Imbir', url: 'https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_chili', name: 'Papryczka chili', url: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_olives', name: 'Oliwki', url: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1080&q=80' },
+            { id: 'm_green_veggies', name: 'Zielony mix', url: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1080&q=80' }
+        ];
+
+        const STORAGE_KEY = 'zakupki_app_v5';
+        const GEMINI_KEY_STORAGE = 'zakupki_gemini_api_key';
+
+        const CATEGORIES = {
+            veggies: { order: 1, bg: '#E3F5E7', bd: '#BFE4C7', fallbackIcon: '🥬' },
+            dairy:   { order: 2, bg: '#E4F0FB', bd: '#C2DCF5', fallbackIcon: '🥛' },
+            grains:  { order: 3, bg: '#FDF2DF', bd: '#F3DAB0', fallbackIcon: '🌾' },
+            protein: { order: 4, bg: '#FCE8E6', bd: '#F5C7C2', fallbackIcon: '🥚' },
+            other:   { order: 5, bg: '#F0EFF5', bd: '#DCD9E8', fallbackIcon: '🛒' }
+        };
+
+        const ICON_RULES = [
+            { keys: ['cebul', 'szalotk', 'szczypior'], icon: '🧅', cat: 'veggies' },
+            { keys: ['marchew'], icon: '🥕', cat: 'veggies' },
+            { keys: ['pomidor'], icon: '🍅', cat: 'veggies' },
+            { keys: ['ogórek', 'ogork', 'ogór'], icon: '🥒', cat: 'veggies' },
+            { keys: ['sałat', 'salat', 'szpinak', 'rukol', 'jarmuż', 'jarmuz', 'kapust'], icon: '🥬', cat: 'veggies' },
+            { keys: ['brokuł', 'brokul'], icon: '🥦', cat: 'veggies' },
+            { keys: ['czosnek'], icon: '🧄', cat: 'veggies' },
+            { keys: ['papryk'], icon: '🫑', cat: 'veggies' },
+            { keys: ['ziemniak', 'pyry', 'batat'], icon: '🥔', cat: 'veggies' },
+            { keys: ['bakłażan', 'baklazan'], icon: '🍆', cat: 'veggies' },
+            { keys: ['awokado'], icon: '🥑', cat: 'veggies' },
+            { keys: ['cytryn', 'limonk'], icon: '🍋', cat: 'veggies' },
+            { keys: ['jabłk', 'jablk'], icon: '🍎', cat: 'veggies' },
+            { keys: ['banan'], icon: '🍌', cat: 'veggies' },
+            { keys: ['gruszk'], icon: '🍐', cat: 'veggies' },
+            { keys: ['kiwi'], icon: '🥝', cat: 'veggies' },
+            { keys: ['truskawk', 'malin'], icon: '🍓', cat: 'veggies' },
+            { keys: ['pieczark', 'grzyb'], icon: '🍄', cat: 'veggies' },
+            { keys: ['przypraw', 'zioł', 'ziol', 'bazyli', 'kolendr', 'pietruszk', 'koper', 'natk', 'mięt'], icon: '🌿', cat: 'veggies' },
+            { keys: ['pomarańcz', 'pomarancz', 'mandarynk'], icon: '🍊', cat: 'veggies' },
+            { keys: ['jagod', 'borówk', 'borowk'], icon: '🫐', cat: 'veggies' },
+            { keys: ['winogron'], icon: '🍇', cat: 'veggies' },
+            { keys: ['imbir'], icon: '🫚', cat: 'veggies' },
+            { keys: ['rzodkiew', 'cukini', 'kalafior', 'burak', 'seler', 'por'], icon: '🥬', cat: 'veggies' },
+            { keys: ['jogurt', 'kefir', 'maślank', 'maslank', 'mleko', 'skyr'], icon: '🥛', cat: 'dairy' },
+            { keys: ['twarożek', 'twarozek', 'twaróg', 'twarog', 'serek', 'mozzarella', 'feta', 'parmezan', 'ricotta', 'ricott', 'gouda', 'cheddar'], icon: '🧀', cat: 'dairy' },
+            { keys: ['masło', 'maslo', 'śmietan', 'smietan'], icon: '🧈', cat: 'dairy' },
+            { keys: ['chleb', 'bułk', 'bulk', 'bagietk', 'pieczywo', 'tost', 'tortill'], icon: '🍞', cat: 'grains' },
+            { keys: ['soczewic', 'ciecierzyc', 'fasol', 'groch', 'strączk', 'straczk'], icon: '🫘', cat: 'grains' },
+            { keys: ['makaron'], icon: '🍝', cat: 'grains' },
+            { keys: ['ryż', 'ryz'], icon: '🍚', cat: 'grains' },
+            { keys: ['kasz', 'bulgur', 'płatk', 'platk', 'quinoa', 'owsiank'], icon: '🌾', cat: 'grains' },
+            { keys: ['orzech', 'migdał', 'migdal', 'pestk', 'słonecznik', 'slonecznik'], icon: '🥜', cat: 'grains' },
+            { keys: ['jajk', 'jajko', 'jaja', 'jajo'], icon: '🥚', cat: 'protein' },
+            { keys: ['kurczak', 'indyk', 'drób', 'drob'], icon: '🍗', cat: 'protein' },
+            { keys: ['ryb', 'łosoś', 'losos', 'tuńczyk', 'tunczyk', 'dorsz', 'śledź', 'sledz', 'makrel'], icon: '🐟', cat: 'protein' },
+            { keys: ['krewetk'], icon: '🦐', cat: 'protein' },
+            { keys: ['tofu'], icon: '🫘', cat: 'protein' },
+            { keys: ['mięso', 'mieso', 'wołow', 'wolow', 'wieprzow', 'szynk'], icon: '🥩', cat: 'protein' },
+            { keys: ['oliw', 'olej'], icon: '🫒', cat: 'other' },
+            { keys: ['kaw'], icon: '☕', cat: 'other' },
+            { keys: ['wod'], icon: '💧', cat: 'other' },
+            { keys: ['herbat'], icon: '🍵', cat: 'other' }
+        ];
+
+        const DEFAULT_STORES = [
+            { id: 'biedronka', name: 'Biedronka' },
+            { id: 'warzywniak', name: 'Warzywniak' },
+            { id: 'auchan', name: 'Auchan' }
+        ];
+
+        const INITIAL_ITEMS = [
+            { id: 'b1', name: 'Cebula', store: 'biedronka', cat: 'veggies', icon: '🧅', checked: false },
+            { id: 'b2', name: 'Pomidorki koktajlowe', store: 'biedronka', cat: 'veggies', icon: '🍅', checked: false },
+            { id: 'b3', name: 'Jogurt naturalny', store: 'biedronka', cat: 'dairy', icon: '🥛', checked: false },
+            { id: 'b4', name: 'Twaróg chudy', store: 'biedronka', cat: 'dairy', icon: '🧀', checked: false },
+            { id: 'b5', name: 'Chleb żytni', store: 'biedronka', cat: 'grains', icon: '🍞', checked: false },
+            { id: 'b6', name: 'Soczewica czerwona', store: 'biedronka', cat: 'grains', icon: '🫘', checked: false },
+            { id: 'b7', name: 'Jajka', store: 'biedronka', cat: 'protein', icon: '🥚', checked: false },
+            { id: 'w1', name: 'Awokado', store: 'warzywniak', cat: 'veggies', icon: '🥑', checked: false },
+            { id: 'w2', name: 'Marchewka', store: 'warzywniak', cat: 'veggies', icon: '🥕', checked: false },
+            { id: 'w3', name: 'Cytryna', store: 'warzywniak', cat: 'veggies', icon: '🍋', checked: false },
+            { id: 'w4', name: 'Szpinak', store: 'warzywniak', cat: 'veggies', icon: '🥬', checked: false },
+            { id: 'a1', name: 'Ryż basmati', store: 'auchan', cat: 'grains', icon: '🍚', checked: false },
+            { id: 'a2', name: 'Ciecierzyca', store: 'auchan', cat: 'grains', icon: '🫘', checked: false },
+            { id: 'a3', name: 'Łosoś', store: 'auchan', cat: 'protein', icon: '🐟', checked: false },
+            { id: 'a4', name: 'Oliwa z oliwek', store: 'auchan', cat: 'other', icon: '🫒', checked: false }
+        ];
+
+        const FAVORITES = [
+            'Pomidorki koktajlowe',
+            'Awokado',
+            'Szpinak',
+            'Ogórek',
+            'Marchewka',
+            'Cytryna',
+            'Cebula',
+            'Czosnek',
+            'Jogurt naturalny',
+            'Twarożek',
+            'Skyr',
+            'Jajka',
+            'Soczewica czerwona',
+            'Chleb żytni',
+            'Płatki owsiane',
+            'Łosoś'
+        ];
+
+        const state = {
+            stores: DEFAULT_STORES.slice(),
+            items: INITIAL_ITEMS.slice(),
+            favorites: FAVORITES.slice(),
+            activeStore: 'biedronka',
+            theme: 'mieta',
+            themeTab: 'botanical',
+            favOpen: false,
+            themeMenuOpen: false,
+            scanIngredients: [],
+            selectedScanIndex: null
+        };
+
+        let toastTimer = null;
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJs(str) {
+            return String(str)
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/\n/g, '\\n');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                el.classList.remove('show');
+            }, 2200);
+        }
+
+        function detectProductMeta(name) {
+            const lower = String(name || '').toLowerCase().trim();
+            if (/\bser\b/.test(lower)) {
+                return { cat: 'dairy', icon: '🧀' };
+            }
+            for (let i = 0; i < ICON_RULES.length; i++) {
+                const rule = ICON_RULES[i];
+                for (let j = 0; j < rule.keys.length; j++) {
+                    if (lower.indexOf(rule.keys[j]) !== -1) {
+                        return { cat: rule.cat, icon: rule.icon };
+                    }
+                }
+            }
+            return { cat: 'other', icon: CATEGORIES.other.fallbackIcon };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (Array.isArray(saved.stores) && saved.stores.length > 0) {
+                    state.stores = saved.stores;
+                }
+                if (Array.isArray(saved.items)) {
+                    state.items = saved.items;
+                }
+                if (saved.activeStore && state.stores.some(function (s) { return s.id === saved.activeStore; })) {
+                    state.activeStore = saved.activeStore;
+                }
+                if (saved.theme) {
+                    state.theme = saved.theme;
+                }
+            } catch (err) {
+                console.warn('Nie udało się wczytać stanu:', err);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    stores: state.stores,
+                    items: state.items,
+                    activeStore: state.activeStore,
+                    theme: state.theme
+                }));
+            } catch (err) {
+                console.warn('Nie udało się zapisać stanu:', err);
+            }
+        }
+
+        function saveApiKey(e) {
+            e.preventDefault();
+            const input = document.getElementById('gemini-key-input');
+            const key = input.value.trim();
+            try {
+                if (key) {
+                    localStorage.setItem(GEMINI_KEY_STORAGE, key);
+                    showToast('Klucz API zapisany na telefonie');
+                } else {
+                    localStorage.removeItem(GEMINI_KEY_STORAGE);
+                    showToast('Usunięto klucz API');
+                }
+            } catch (err) {
+                showToast('Nie udało się zapisać klucza');
+            }
+        }
+
+        function getSavedApiKey() {
+            try {
+                return localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+            } catch (err) {
+                return '';
+            }
+        }
+
+        function parsePastedIngredients() {
+            const area = document.getElementById('scan-paste-input');
+            if (!area) return;
+            const raw = area.value.trim();
+            if (!raw) {
+                showToast('Wklej najpierw listę składników');
+                return;
+            }
+            const lines = raw
+                .split(/[\n,;]+/)
+                .map(function (line) {
+                    return line
+                        .replace(/^[-*•\d.)\s]+/, '')
+                        .replace(/\bzobacz\b/gi, '')
+                        .trim();
+                })
+                .filter(function (line) { return line.length > 1; });
+
+            if (lines.length === 0) {
+                showToast('Nie znaleziono składników w tekście');
+                return;
+            }
+
+            state.scanIngredients = lines.map(function (name) {
+                return { name: name, assignedTo: null };
+            });
+            state.selectedScanIndex = null;
+            area.value = '';
+            renderScanModal();
+            showToast('Dodano ' + lines.length + ' składników');
+        }
+
+        function applyTheme() {
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            const bgLayer = document.getElementById('bg-layer');
+            const photoLayer = document.getElementById('bg-photo-layer');
+            const bot = BOTANICAL_THEMES.find(function (t) { return t.id === state.theme; });
+            const mac = MACRO_THEMES.find(function (t) { return t.id === state.theme; });
+
+            if (mac) {
+                document.body.classList.add('has-photo-bg');
+                if (bgLayer) bgLayer.style.background = 'var(--fallback-bg)';
+                photoLayer.onerror = function () {
+                    document.body.classList.remove('has-photo-bg');
+                    if (bgLayer) bgLayer.style.background = 'var(--fallback-bg)';
+                };
+                if (photoLayer.getAttribute('src') !== mac.url) {
+                    photoLayer.setAttribute('src', mac.url);
+                }
+                if (themeMeta) themeMeta.setAttribute('content', '#E6F6E9');
+            } else {
+                const activeBot = bot || BOTANICAL_THEMES[0];
+                document.body.classList.remove('has-photo-bg');
+                photoLayer.removeAttribute('src');
+                if (bgLayer) bgLayer.style.background = activeBot.bg;
+                document.body.style.backgroundColor = activeBot.meta;
+                if (themeMeta) themeMeta.setAttribute('content', activeBot.meta);
+            }
+
+            const modal = document.getElementById('theme-modal');
+            const themeBtn = document.getElementById('theme-btn');
+            if (modal) modal.classList.toggle('open', state.themeMenuOpen);
+            if (themeBtn) themeBtn.classList.toggle('active', state.themeMenuOpen);
+
+            if (state.themeMenuOpen) {
+                renderThemeGrid();
+            }
+        }
+
+        function renderThemeGrid() {
+            const grid = document.getElementById('theme-grid');
+            const tabBot = document.getElementById('tab-botanical');
+            const tabMac = document.getElementById('tab-macro');
+            if (!grid) return;
+
+            tabBot.classList.toggle('active', state.themeTab === 'botanical');
+            tabMac.classList.toggle('active', state.themeTab === 'macro');
+            grid.classList.toggle('macro-grid', state.themeTab === 'macro');
+
+            const list = state.themeTab === 'macro' ? MACRO_THEMES : BOTANICAL_THEMES;
+            grid.innerHTML = list.map(function (item) {
+                const isActive = item.id === state.theme;
+                const previewHtml = state.themeTab === 'macro'
+                    ? '<img class="theme-card-preview" src="' + escapeHtml(item.url) + '" alt="' + escapeHtml(item.name) + '" loading="lazy" onerror="this.style.background=\'linear-gradient(145deg,#DCEFD9,#A8D5AE)\'; this.removeAttribute(\'src\');" />'
+                    : '<span class="theme-card-preview" style="background: ' + item.bg + ';"></span>';
+                return (
+                    '<button type="button" class="theme-card ' + (isActive ? 'active' : '') + '" onclick="setTheme(\'' + escapeJs(item.id) + '\')">' +
+                        previewHtml +
+                        '<span class="theme-card-label">' +
+                            '<span>' + escapeHtml(item.name) + '</span>' +
+                            (isActive ? '<span class="theme-check">✓</span>' : '') +
+                        '</span>' +
+                    '</button>'
+                );
+            }).join('');
+        }
+
+        function switchThemeTab(tab) {
+            state.themeTab = tab;
+            renderThemeGrid();
+        }
+
+        function toggleThemeMenu(e) {
+            if (e) e.stopPropagation();
+            state.themeMenuOpen = !state.themeMenuOpen;
+            if (state.themeMenuOpen && state.favOpen) {
+                state.favOpen = false;
+                renderFavorites();
+            }
+            applyTheme();
+        }
+
+        function closeThemeModal() {
+            state.themeMenuOpen = false;
+            applyTheme();
+        }
+
+        function setTheme(themeId) {
+            state.theme = themeId;
+            saveState();
+            applyTheme();
+            showToast('Zmieniono tło');
+        }
+
+        function render() {
+            applyTheme();
+            renderStores();
+            renderList();
+            renderFavorites();
+        }
+
+        function renderStores() {
+            const nav = document.getElementById('store-tabs');
+            let html = state.stores.map(function (store) {
+                const isActive = store.id === state.activeStore;
+                const count = state.items.filter(function (item) {
+                    return item.store === store.id && !item.checked;
+                }).length;
+                return (
+                    '<button type="button" class="store-tab ' + (isActive ? 'active' : '') + '" onclick="setStore(\'' + escapeJs(store.id) + '\')">' +
+                        '<span>' + escapeHtml(store.name) + '</span>' +
+                        (count > 0 ? '<span class="store-count">' + count + '</span>' : '') +
+                    '</button>'
+                );
+            }).join('');
+
+            html += '<button type="button" class="store-tab store-add-btn" onclick="openStoreModal()" title="Dodaj sklep" aria-label="Dodaj sklep">+</button>';
+            nav.innerHTML = html;
+        }
+
+        function renderList() {
+            const card = document.getElementById('list-card');
+            const clearBtn = document.getElementById('clear-btn');
+
+            const storeItems = state.items.filter(function (item) {
+                return item.store === state.activeStore;
+            });
+            const hasChecked = storeItems.some(function (item) { return item.checked; });
+            clearBtn.style.display = hasChecked ? 'inline-flex' : 'none';
+
+            if (storeItems.length === 0) {
+                card.innerHTML =
+                    '<div class="empty-state">' +
+                        '<span style="font-size:32px;">🧺</span>' +
+                        '<p>Lista jest pusta</p>' +
+                        '<span>Wpisz produkt na dole lub otwórz gwiazdkę ★</span>' +
+                    '</div>';
+                return;
+            }
+
+            const sorted = storeItems.slice().sort(function (a, b) {
+                if (a.checked !== b.checked) return a.checked ? 1 : -1;
+                const ordA = (CATEGORIES[a.cat] || CATEGORIES.other).order;
+                const ordB = (CATEGORIES[b.cat] || CATEGORIES.other).order;
+                if (ordA !== ordB) return ordA - ordB;
+                return a.name.localeCompare(b.name, 'pl');
+            });
+
+            card.innerHTML = sorted.map(function (item) {
+                const meta = CATEGORIES[item.cat] || CATEGORIES.other;
+                const detected = detectProductMeta(item.name);
+                const icon = item.icon || detected.icon || meta.fallbackIcon;
+                const checkSvg = item.checked
+                    ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+                    : '';
+                return (
+                    '<div class="item-row ' + (item.checked ? 'checked' : '') + '" data-id="' + escapeHtml(item.id) + '" onclick="toggleItem(\'' + escapeJs(item.id) + '\')">' +
+                        '<span class="check-circle" aria-hidden="true">' + checkSvg + '</span>' +
+                        '<span class="item-icon-box" style="background:' + meta.bg + '; border-color:' + meta.bd + ';" aria-hidden="true">' + icon + '</span>' +
+                        '<span class="item-name">' + escapeHtml(item.name) + '</span>' +
+                        '<button type="button" class="item-del" aria-label="Usuń ' + escapeHtml(item.name) + '" onclick="event.stopPropagation(); deleteItem(\'' + escapeJs(item.id) + '\')">×</button>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        function renderFavorites() {
+            const drawer = document.getElementById('fav-drawer');
+            const starBtn = document.getElementById('star-btn');
+            const chips = document.getElementById('fav-chips');
+
+            drawer.classList.toggle('open', state.favOpen);
+            starBtn.classList.toggle('active', state.favOpen);
+
+            chips.innerHTML = state.favorites.map(function (favName) {
+                const meta = detectProductMeta(favName);
+                const exists = state.items.some(function (item) {
+                    return item.store === state.activeStore &&
+                        !item.checked &&
+                        item.name.toLowerCase() === favName.toLowerCase();
+                });
+                return (
+                    '<button type="button" class="fav-chip ' + (exists ? 'added' : '') + '" onclick="quickAdd(\'' + escapeJs(favName) + '\')">' +
+                        '<span>' + (exists ? '✓' : meta.icon) + '</span>' +
+                        '<span>' + escapeHtml(favName) + '</span>' +
+                    '</button>'
+                );
+            }).join('');
+        }
+
+        function setStore(id, slideDirection) {
+            if (state.activeStore === id) return;
+            state.activeStore = id;
+            saveState();
+            render();
+
+            const activeTab = document.querySelector('.store-tab.active');
+            if (activeTab && typeof activeTab.scrollIntoView === 'function') {
+                activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            if (slideDirection) {
+                const card = document.getElementById('list-card');
+                if (card) {
+                    card.classList.remove('slide-in-right', 'slide-in-left');
+                    void card.offsetWidth;
+                    card.classList.add(slideDirection === 'next' ? 'slide-in-right' : 'slide-in-left');
+                    setTimeout(function () {
+                        card.classList.remove('slide-in-right', 'slide-in-left');
+                    }, 280);
+                }
+            }
+        }
+
+        function flashExistingRow(item) {
+            const row = document.querySelector('.item-row[data-id="' + item.id + '"]');
+            if (!row) return;
+            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            row.classList.remove('duplicate-flash');
+            void row.offsetWidth;
+            row.classList.add('duplicate-flash');
+            setTimeout(function () {
+                row.classList.remove('duplicate-flash');
+            }, 1250);
+        }
+
+        function addItemByName(rawName) {
+            const name = String(rawName || '').trim();
+            if (!name) return false;
+
+            const duplicate = state.items.find(function (item) {
+                return item.store === state.activeStore &&
+                    !item.checked &&
+                    item.name.toLowerCase() === name.toLowerCase();
+            });
+
+            if (duplicate) {
+                flashExistingRow(duplicate);
+                showToast('Już na liście: ' + duplicate.name);
+                return false;
+            }
+
+            const meta = detectProductMeta(name);
+            state.items.push({
+                id: 'i_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name: name,
+                store: state.activeStore,
+                cat: meta.cat,
+                icon: meta.icon,
+                checked: false
+            });
+
+            saveState();
+            render();
+            showToast('Dodano: ' + meta.icon + ' ' + name);
+            return true;
+        }
+
+        function handleAddItem(e) {
+            e.preventDefault();
+            const input = document.getElementById('item-input');
+            const name = input.value.trim();
+            if (!name) return;
+            addItemByName(name);
+            input.value = '';
+        }
+
+        function quickAdd(name) {
+            addItemByName(name);
+        }
+
+        function toggleItem(id) {
+            const item = state.items.find(function (i) { return i.id === id; });
+            if (!item) return;
+            item.checked = !item.checked;
+            saveState();
+            render();
+        }
+
+        function deleteItem(id) {
+            state.items = state.items.filter(function (i) { return i.id !== id; });
+            saveState();
+            render();
+        }
+
+        function clearChecked() {
+            state.items = state.items.filter(function (i) {
+                return !(i.store === state.activeStore && i.checked);
+            });
+            saveState();
+            render();
+            showToast('Kupione wyczyszczone');
+        }
+
+        function toggleFavDrawer(forceState) {
+            state.favOpen = typeof forceState === 'boolean' ? forceState : !state.favOpen;
+            if (state.favOpen && state.themeMenuOpen) {
+                state.themeMenuOpen = false;
+                applyTheme();
+            }
+            renderFavorites();
+        }
+
+        function openScanModal() {
+            if (state.favOpen) {
+                state.favOpen = false;
+                renderFavorites();
+            }
+            if (state.themeMenuOpen) {
+                state.themeMenuOpen = false;
+                applyTheme();
+            }
+            const keyInput = document.getElementById('gemini-key-input');
+            if (keyInput) keyInput.value = getSavedApiKey();
+            document.getElementById('scan-modal').classList.add('open');
+            renderScanModal();
+        }
+
+        function closeScanModal() {
+            document.getElementById('scan-modal').classList.remove('open');
+            state.selectedScanIndex = null;
+        }
+
+        function renderScanModal() {
+            renderStoreDropZones();
+            renderScanChips();
+            const addAllBtn = document.getElementById('scan-add-all-btn');
+            const activeStoreObj = state.stores.find(function (s) { return s.id === state.activeStore; });
+            const activeName = activeStoreObj ? activeStoreObj.name : 'aktywnego sklepu';
+            const remaining = state.scanIngredients.filter(function (i) { return !i.assignedTo; }).length;
+            if (addAllBtn) {
+                addAllBtn.disabled = remaining === 0;
+                addAllBtn.textContent = remaining > 0
+                    ? 'Dodaj resztę (' + remaining + ') do: ' + activeName
+                    : 'Dodaj resztę do: ' + activeName;
+            }
+        }
+
+        function renderStoreDropZones() {
+            const wrap = document.getElementById('store-drop-zones');
+            if (!wrap) return;
+            wrap.innerHTML = state.stores.map(function (store) {
+                return (
+                    '<button type="button" class="store-drop-zone" data-store-id="' + escapeHtml(store.id) + '" onclick="assignSelectedToStore(\'' + escapeJs(store.id) + '\')">' +
+                        escapeHtml(store.name) +
+                    '</button>'
+                );
+            }).join('');
+
+            wrap.querySelectorAll('.store-drop-zone').forEach(function (zone) {
+                zone.addEventListener('dragover', function (e) {
+                    e.preventDefault();
+                    zone.classList.add('drag-active');
+                });
+                zone.addEventListener('dragleave', function () {
+                    zone.classList.remove('drag-active');
+                });
+                zone.addEventListener('drop', function (e) {
+                    e.preventDefault();
+                    zone.classList.remove('drag-active');
+                    const idxStr = e.dataTransfer.getData('text/plain');
+                    const idx = parseInt(idxStr, 10);
+                    const storeId = zone.getAttribute('data-store-id');
+                    if (!isNaN(idx) && storeId) {
+                        assignIngredientToStore(idx, storeId);
+                    }
+                });
+            });
+        }
+
+        function renderScanChips() {
+            const container = document.getElementById('scan-chips');
+            if (!container) return;
+
+            if (state.scanIngredients.length === 0) {
+                container.innerHTML = '<span style="font-size:12.5px; color:var(--text-muted);">Brak składników — wgraj zrzut ekranu, wklej tekst lub dopisz ręcznie powyżej.</span>';
+                return;
+            }
+
+            container.innerHTML = state.scanIngredients.map(function (item, idx) {
+                const meta = detectProductMeta(item.name);
+                const catStyle = CATEGORIES[meta.cat] || CATEGORIES.other;
+                const isSelected = state.selectedScanIndex === idx;
+                const assignedClass = item.assignedTo ? 'assigned' : '';
+                return (
+                    '<div class="scan-chip ' + (isSelected ? 'selected ' : '') + assignedClass + '" draggable="' + (item.assignedTo ? 'false' : 'true') + '" data-scan-idx="' + idx + '">' +
+                        '<span class="scan-chip-icon" style="background:' + catStyle.bg + '; border-color:' + catStyle.bd + ';">' +
+                            (item.assignedTo ? '✓' : meta.icon) +
+                        '</span>' +
+                        '<span>' + escapeHtml(item.name) + '</span>' +
+                    '</div>'
+                );
+            }).join('');
+
+            container.querySelectorAll('.scan-chip').forEach(function (chip) {
+                const idx = parseInt(chip.getAttribute('data-scan-idx'), 10);
+                const item = state.scanIngredients[idx];
+                if (!item || item.assignedTo) return;
+
+                chip.addEventListener('dragstart', function (e) {
+                    e.dataTransfer.setData('text/plain', String(idx));
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+
+                chip.addEventListener('click', function () {
+                    state.selectedScanIndex = state.selectedScanIndex === idx ? null : idx;
+                    renderScanChips();
+                    if (state.selectedScanIndex !== null) {
+                        showToast('Teraz dotknij sklep u góry');
+                    }
+                });
+
+                let startX = 0;
+                let startY = 0;
+                let ghost = null;
+                let isDragging = false;
+                let activeZone = null;
+
+                chip.addEventListener('pointerdown', function (e) {
+                    if (e.pointerType === 'mouse') return;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    isDragging = false;
+                });
+
+                chip.addEventListener('pointermove', function (e) {
+                    if (e.pointerType === 'mouse') return;
+                    const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+                    if (!isDragging && dist > 10) {
+                        isDragging = true;
+                        ghost = chip.cloneNode(true);
+                        ghost.classList.add('scan-drag-ghost');
+                        document.body.appendChild(ghost);
+                    }
+                    if (!isDragging || !ghost) return;
+                    e.preventDefault();
+                    ghost.style.left = e.clientX + 'px';
+                    ghost.style.top = e.clientY + 'px';
+
+                    const elBelow = document.elementFromPoint(e.clientX, e.clientY);
+                    const zone = elBelow ? elBelow.closest('.store-drop-zone') : null;
+                    if (activeZone && activeZone !== zone) {
+                        activeZone.classList.remove('drag-active');
+                    }
+                    activeZone = zone;
+                    if (activeZone) {
+                        activeZone.classList.add('drag-active');
+                    }
+                });
+
+                function endPointerDrag() {
+                    if (ghost) {
+                        ghost.remove();
+                        ghost = null;
+                    }
+                    if (activeZone) {
+                        const storeId = activeZone.getAttribute('data-store-id');
+                        activeZone.classList.remove('drag-active');
+                        activeZone = null;
+                        if (storeId) {
+                            assignIngredientToStore(idx, storeId);
+                        }
+                    }
+                    isDragging = false;
+                }
+
+                chip.addEventListener('pointerup', endPointerDrag);
+                chip.addEventListener('pointercancel', endPointerDrag);
+            });
+        }
+
+        function assignIngredientToStore(idx, storeId) {
+            const item = state.scanIngredients[idx];
+            if (!item || item.assignedTo) return;
+            const store = state.stores.find(function (s) { return s.id === storeId; });
+            if (!store) return;
+
+            const name = item.name.trim();
+            const duplicate = state.items.find(function (existing) {
+                return existing.store === storeId &&
+                    !existing.checked &&
+                    existing.name.toLowerCase() === name.toLowerCase();
+            });
+
+            if (!duplicate) {
+                const meta = detectProductMeta(name);
+                state.items.push({
+                    id: 'i_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name: name,
+                    store: storeId,
+                    cat: meta.cat,
+                    icon: meta.icon,
+                    checked: false
+                });
+                saveState();
+                renderStores();
+                if (storeId === state.activeStore) {
+                    renderList();
+                }
+                showToast('Dodano do ' + store.name + ': ' + name);
+            } else {
+                showToast('Już jest w ' + store.name);
+            }
+
+            item.assignedTo = storeId;
+            if (state.selectedScanIndex === idx) {
+                state.selectedScanIndex = null;
+            }
+            renderScanModal();
+        }
+
+        function assignSelectedToStore(storeId) {
+            if (state.selectedScanIndex === null) return;
+            assignIngredientToStore(state.selectedScanIndex, storeId);
+        }
+
+        function addRemainingToActiveStore() {
+            let added = 0;
+            state.scanIngredients.forEach(function (item, idx) {
+                if (!item.assignedTo) {
+                    assignIngredientToStore(idx, state.activeStore);
+                    added++;
+                }
+            });
+            if (added > 0) {
+                const activeStoreObj = state.stores.find(function (s) { return s.id === state.activeStore; });
+                showToast('Dodano ' + added + ' składników do ' + (activeStoreObj ? activeStoreObj.name : 'listy'));
+            }
+        }
+
+        function handleScanManualAdd(e) {
+            e.preventDefault();
+            const input = document.getElementById('scan-manual-input');
+            const val = input.value.trim();
+            if (!val) return;
+            state.scanIngredients.push({ name: val, assignedTo: null });
+            input.value = '';
+            renderScanModal();
+        }
+
+        function handleRecipeFileChange(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            processRecipeImage(file);
+        }
+
+        function processRecipeImage(file) {
+            if (!file || (!file.type.startsWith('image/') && !/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name))) {
+                showToast('Wybierz plik graficzny (zdjęcie/zrzut ekranu)');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function () {
+                const rawDataUrl = reader.result;
+                const previewWrap = document.getElementById('scan-preview-wrap');
+                const previewImg = document.getElementById('scan-preview-img');
+                const dropzone = document.getElementById('scan-dropzone');
+                if (previewImg) previewImg.src = rawDataUrl;
+                if (previewWrap) previewWrap.classList.add('visible');
+                if (dropzone) dropzone.style.display = 'none';
+
+                const img = new Image();
+                img.onload = function () {
+                    const maxDim = 1600;
+                    let w = img.naturalWidth || img.width;
+                    let h = img.naturalHeight || img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w >= h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    if (ctx) {
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const jpegUrl = canvas.toDataURL('image/jpeg', 0.85);
+                        const base64Data = jpegUrl.split(',')[1];
+                        extractIngredientsWithGemini(base64Data, 'image/jpeg');
+                        return;
+                    }
+                    const fallbackBase64 = String(rawDataUrl).split(',')[1];
+                    extractIngredientsWithGemini(fallbackBase64, file.type || 'image/jpeg');
+                };
+                img.onerror = function () {
+                    const fallbackBase64 = String(rawDataUrl).split(',')[1];
+                    extractIngredientsWithGemini(fallbackBase64, file.type || 'image/jpeg');
+                };
+                img.src = rawDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function extractIngredientsWithGemini(base64ImageData, mimeType) {
+            const apiKey = getSavedApiKey();
+            if (!apiKey) {
+                showToast('Najpierw wklej i zapisz swój klucz API powyżej');
+                return;
+            }
+
+            const loading = document.getElementById('scan-loading');
+            if (loading) loading.classList.add('visible');
+
+            const prompt = 'Przeanalizuj to zdjęcie / zrzut ekranu z przepisem kulinarnym. Wypisz WYŁĄCZNIE potrzebne składniki spożywcze po polsku jako czystą tablicę JSON krótkich nazw produktów (np. ["Placki tortilli pszennej", "Szynka w plasterkach", "Papryka czerwona", "Ogórek kiszony", "Jajka", "Majonez", "Musztarda sarepska"]). Bez żadnego dodatkowego tekstu, bez markdown, sama tablica JSON. Usuń ilości, gramatury, instrukcje przygotowania oraz słowa typu "zobacz".';
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+            const payload = {
+                contents: [{
+                    role: 'user',
+                    parts: [
+                        { text: prompt },
+                        {
+                            inlineData: {
+                                mimeType: mimeType || 'image/jpeg',
+                                data: base64ImageData
+                            }
+                        }
+                    ]
+                }]
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    const errText = await response.text().catch(function () { return ''; });
+                    throw new Error('HTTP ' + response.status + (errText ? ': ' + errText.slice(0, 120) : ''));
+                }
+                const result = await response.json();
+                let text = result && result.candidates && result.candidates[0] &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts[0] && result.candidates[0].content.parts[0].text;
+
+                if (!text) {
+                    throw new Error('Brak odpowiedzi z modelu');
+                }
+
+                text = String(text).trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/, '');
+                let parsed = null;
+                try {
+                    parsed = JSON.parse(text);
+                } catch (jsonErr) {
+                    const match = text.match(/\[[\s\S]*\]/);
+                    if (match) {
+                        parsed = JSON.parse(match[0]);
+                    } else {
+                        parsed = text
+                            .split(/\n+/)
+                            .map(function (line) { return line.replace(/^[-*•\d.)\s]+/, '').trim(); })
+                            .filter(function (line) { return line.length > 1 && line.length < 60; });
+                    }
+                }
+
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    state.scanIngredients = parsed
+                        .map(function (s) { return String(s || '').trim(); })
+                        .filter(Boolean)
+                        .map(function (name) { return { name: name, assignedTo: null }; });
+                    state.selectedScanIndex = null;
+                    if (loading) loading.classList.remove('visible');
+                    renderScanModal();
+                    showToast('Wykryto ' + state.scanIngredients.length + ' składników');
+                    return;
+                }
+                throw new Error('Nie znaleziono składników na zdjęciu');
+            } catch (err) {
+                if (loading) loading.classList.remove('visible');
+                console.warn('Błąd skanowania przepisu:', err);
+                const reason = err && err.message ? err.message : 'błąd połączenia';
+                showToast('Nie udało się odczytać (' + reason.slice(0, 42) + ')');
+            }
+        }
+
+        function openStoreModal() {
+            document.getElementById('store-modal').classList.add('open');
+            setTimeout(function () {
+                document.getElementById('new-store-input').focus();
+            }, 60);
+        }
+
+        function closeStoreModal() {
+            document.getElementById('store-modal').classList.remove('open');
+            document.getElementById('new-store-input').value = '';
+        }
+
+        function handleAddStore(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-store-input');
+            const name = input.value.trim();
+            if (!name) return;
+
+            const id = name.toLowerCase().replace(/[^a-z0-9]/g, '') + '_' + Date.now().toString().slice(-3);
+            state.stores.push({ id: id, name: name });
+            state.activeStore = id;
+            saveState();
+            closeStoreModal();
+            render();
+            showToast('Dodano sklep: ' + name);
+        }
+
+        function setupSwipeNavigation() {
+            const listArea = document.getElementById('list-area');
+            if (!listArea) return;
+
+            let startX = 0;
+            let startY = 0;
+            let startTime = 0;
+            let deltaX = 0;
+            let isTracking = false;
+            let isHorizontal = false;
+            let isVertical = false;
+
+            function getCard() {
+                return document.getElementById('list-card');
+            }
+
+            function resetCard() {
+                const card = getCard();
+                if (!card) return;
+                card.classList.remove('is-swiping');
+                card.style.transform = '';
+                card.style.opacity = '';
+            }
+
+            listArea.addEventListener('touchstart', function (e) {
+                if (state.favOpen || state.themeMenuOpen) return;
+                const storeModal = document.getElementById('store-modal');
+                const scanModal = document.getElementById('scan-modal');
+                if (storeModal && storeModal.classList.contains('open')) return;
+                if (scanModal && scanModal.classList.contains('open')) return;
+                if (e.touches.length !== 1) return;
+
+                const touch = e.touches[0];
+                startX = touch.clientX;
+                startY = touch.clientY;
+                startTime = Date.now();
+                deltaX = 0;
+                isTracking = true;
+                isHorizontal = false;
+                isVertical = false;
+            }, { passive: true });
+
+            listArea.addEventListener('touchmove', function (e) {
+                if (!isTracking || e.touches.length !== 1) return;
+
+                const touch = e.touches[0];
+                const dx = touch.clientX - startX;
+                const dy = touch.clientY - startY;
+
+                if (!isHorizontal && !isVertical) {
+                    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+                    if (Math.abs(dx) > Math.abs(dy)) {
+                        isHorizontal = true;
+                    } else {
+                        isVertical = true;
+                        isTracking = false;
+                        return;
+                    }
+                }
+
+                if (!isHorizontal) return;
+                deltaX = dx;
+
+                const currentIdx = state.stores.findIndex(function (s) { return s.id === state.activeStore; });
+                const atFirst = currentIdx <= 0 && dx > 0;
+                const atLast = currentIdx >= state.stores.length - 1 && dx < 0;
+                const visualOffset = (atFirst || atLast) ? dx * 0.22 : Math.max(-110, Math.min(110, dx * 0.65));
+
+                const card = getCard();
+                if (card) {
+                    card.classList.add('is-swiping');
+                    card.style.transform = 'translateX(' + visualOffset.toFixed(1) + 'px)';
+                    card.style.opacity = (1 - Math.min(0.28, Math.abs(visualOffset) / 360)).toFixed(2);
+                }
+            }, { passive: true });
+
+            function handleTouchEnd() {
+                if (!isTracking) return;
+                isTracking = false;
+
+                if (!isHorizontal) {
+                    resetCard();
+                    return;
+                }
+
+                const elapsed = Math.max(1, Date.now() - startTime);
+                const velocity = Math.abs(deltaX) / elapsed;
+                const threshold = 60;
+                const isQuickFlick = velocity > 0.45 && Math.abs(deltaX) > 28;
+                const shouldSwitch = Math.abs(deltaX) >= threshold || isQuickFlick;
+
+                resetCard();
+
+                if (shouldSwitch) {
+                    const currentIdx = state.stores.findIndex(function (s) { return s.id === state.activeStore; });
+                    if (deltaX < 0 && currentIdx < state.stores.length - 1) {
+                        setStore(state.stores[currentIdx + 1].id, 'next');
+                    } else if (deltaX > 0 && currentIdx > 0) {
+                        setStore(state.stores[currentIdx - 1].id, 'prev');
+                    }
+                }
+
+                isHorizontal = false;
+                deltaX = 0;
+            }
+
+            listArea.addEventListener('touchend', handleTouchEnd, { passive: true });
+            listArea.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const listArea = document.getElementById('list-area');
+            if (listArea) {
+                listArea.addEventListener('click', function () {
+                    if (state.favOpen) toggleFavDrawer(false);
+                });
+            }
+
+            loadState();
+            render();
+            setupSwipeNavigation();
+
+            const dropzone = document.getElementById('scan-dropzone');
+            if (dropzone) {
+                dropzone.addEventListener('dragover', function (e) {
+                    e.preventDefault();
+                    dropzone.classList.add('drag-over');
+                });
+                dropzone.addEventListener('dragleave', function () {
+                    dropzone.classList.remove('drag-over');
+                });
+                dropzone.addEventListener('drop', function (e) {
+                    e.preventDefault();
+                    dropzone.classList.remove('drag-over');
+                    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                    if (file) processRecipeImage(file);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
